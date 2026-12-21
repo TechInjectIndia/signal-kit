@@ -1,4 +1,4 @@
-import { safeRoute } from './index.js';
+import { safeRoute } from './route.js';
 
 export type AttributionChannel =
   | 'paid_search'

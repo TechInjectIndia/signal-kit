@@ -120,3 +120,7 @@ New behavior in scope: a `skipped` outcome; per-call server `consent`, `context`
 Not in scope: SDK-owned sessions, Pixel advanced matching, hosted storage, payment verification, consent management, and any claim of live delivery or attribution.
 
 Evidence still required before any live claim: GA4 DebugView for the corrected `gtag` command shape, `user_id`, consent-time attribution and Measurement Protocol acceptance; Meta Test Events for deduplication, `AddPaymentInfo` and `AddToWishlist`. Current evidence is fixture, jsdom, injected-transport and local Playwright only. See [compatibility](COMPATIBILITY.md) and [upgrade notes](UPGRADING.md).
+
+## Site analytics, AI crawlers and search — 21 December 2026 (owner request)
+
+Owner requested SignalKit cover content and lead sites (no cart) with first-party measurement the host owns, as the start of the planned SEO and AI visibility phases. Scope: automatic visit, engagement, interaction, page speed and error capture in the browser; a host-mounted collector handler (not a hosted service) that derives a cookieless daily visitor id and adds source, device and country; AI and search crawler records from edge or server code; Search Console and Bing rows in the same store; OTLP logs as the default sink so a self-hosted SigNoz holds the data. Consent stays host-owned and denied by default; no contact details, IPs or stored user agents. See [site analytics](SITE-ANALYTICS.md).

@@ -32,5 +32,6 @@
     "access": "public"
   },
   "engines": {},
-  "description": "SignalKit core consent-aware telemetry package"
+  "description": "SignalKit core consent-aware telemetry package",
+  "sideEffects": false
 }

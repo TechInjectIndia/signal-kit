@@ -16,6 +16,10 @@
     "./dashboard": {
       "types": "./dist/dashboard.d.ts",
       "import": "./dist/dashboard.js"
+    },
+    "./site": {
+      "types": "./dist/site.d.ts",
+      "import": "./dist/site.js"
     }
   },
   "scripts": {
@@ -37,5 +41,9 @@
     "access": "public"
   },
   "engines": {},
-  "description": "SignalKit browser consent-aware telemetry package"
+  "description": "SignalKit browser consent-aware telemetry package",
+  "sideEffects": [
+    "./dist/standalone.js",
+    "./dist/site-standalone.js"
+  ]
 }

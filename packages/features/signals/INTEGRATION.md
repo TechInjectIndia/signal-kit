@@ -591,3 +591,7 @@ See [UPGRADING.md](../../../docs/UPGRADING.md) for exact package versions, Next.
 ## Observability backends (unreleased)
 
 See [observability setup](../../../docs/CLOUD-OBSERVABILITY.md) for configuring the existing OTLP exporter against local/cloud SigNoz or Grafana-compatible ingestion, adding the host-owned Sentry bridge, combining observers and completing serverless exports. New Sentry/composition helpers are server-only and not yet published.
+
+## Site analytics, AI crawlers and search (unreleased)
+
+Content and lead sites: `@techinject/browser/site` (or `signalkit-site.global.js`) for visits, engagement, interactions, page speed and errors; `@techinject/server/site` for the collector, crawler records, search rows and the OTLP log sink for SigNoz. Setup, privacy rules and SigNoz queries: [site analytics](../../../docs/SITE-ANALYTICS.md).

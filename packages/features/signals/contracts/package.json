@@ -7,6 +7,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./wire": {
+      "types": "./dist/wire.d.ts",
+      "import": "./dist/wire.js"
     }
   },
   "files": [
@@ -32,5 +36,6 @@
     "access": "public"
   },
   "engines": {},
-  "description": "SignalKit contracts consent-aware telemetry package"
+  "description": "SignalKit contracts consent-aware telemetry package",
+  "sideEffects": false
 }

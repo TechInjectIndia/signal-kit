@@ -25,6 +25,12 @@ Status: Local v1 built. Foundation/core/browser/Next/Bun/providers implemented; 
 - Clarity and OTel/OTLP correlation based on measured use.
 - Publish reproducible Next.js and Bun examples and compatibility evidence.
 
+## Site analytics, SEO and AI visibility (in progress)
+
+- Lead-site capture, host-mounted collector and OTLP log sink for self-hosted SigNoz (unreleased; see SITE-ANALYTICS.md).
+- AI and search crawler records; Search Console and Bing rows in the same store.
+- Next: verified crawler IP ranges, saved SigNoz dashboards, funnel and goal definitions, live ingestion evidence.
+
 ## Later
 
 SvelteKit, Hono, Astro, Python/Django, and PHP/Laravel after demand and maintenance capacity are demonstrated. Native Python/PHP runtime instrumentation requires separate SDKs.
