@@ -36,6 +36,20 @@ await build({
   target: 'es2020',
 });
 
+// 3. Site analytics IIFE for content and lead sites (visits, engagement, interactions)
+await build({
+  stdin: {
+    contents: "import './packages/features/signals/browser/dist/site-standalone.js';",
+    resolveDir: root,
+  },
+  outfile: join(output, 'signalkit-site.global.js'),
+  bundle: true,
+  minify: true,
+  format: 'iife',
+  platform: 'browser',
+  target: 'es2020',
+});
+
 const require = createRequire(join(root, 'packages/features/signals/contracts/package.json'));
 const zodLicense = await readFile(
   join(dirname(require.resolve('zod/package.json')), 'LICENSE'),

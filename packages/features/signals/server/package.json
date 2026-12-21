@@ -14,6 +14,10 @@
     "./search-console": {
       "types": "./dist/search-console.d.ts",
       "import": "./dist/search-console.js"
+    },
+    "./site": {
+      "types": "./dist/site.d.ts",
+      "import": "./dist/site.js"
     }
   },
   "files": [

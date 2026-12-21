@@ -105,3 +105,13 @@ Meta CAPI. Per-call `context.meta.userData` and `context.meta.eventSourceUrl` re
 Development warning. With `debug: true`, core calls `onWarning({ code: 'duplicate_event', name })` when the same name and properties repeat within one second without a caller-supplied event ID. It carries no values and never suppresses delivery.
 
 Evidence still required: GA4 DebugView (corrected `gtag` command shape, `user_id`, consent-time attribution, Measurement Protocol) and Meta Test Events (deduplication, `AddPaymentInfo`, `AddToWishlist`).
+
+## Site analytics, crawlers and search — 21 December 2026
+
+- Browser `createSiteAnalytics` sends nothing before `analytics` consent, stops entirely on Do Not Track or Global Privacy Control by default, and skips automated browsers. Cookieless by default; persistent mode stores a random id only while consent lasts and removes it on withdrawal.
+- Captured hits: pageview (path without query; landing referrer origin, allowlisted campaign values, screen width, language, 404 marker), engagement (visible time, scroll in 25% steps), interactions (data-attribute CTAs, outbound, download, phone, email links, form start and submit, copy from code or pricing), web vitals once per load, at most five scrubbed errors per page, and named events. Batches of up to 10 hits, flushed after 1 s, on outbound clicks, form submits and when the page is hidden.
+- `createSiteProvider` forwards `signals.track()` events except `page_view` behind analytics consent.
+- Collector: 403 for unknown site or origin, 413 over 64 KB, 400 for invalid batches, per-hit drops counted; crawler user agents ignored; 202 after the sink accepts, 502 when it fails. Visitor id is a keyed hash; the IP and user agent are not written.
+- Crawler recorder classifies by purpose (ai_search, ai_user, ai_training, search, other), skips assets and never throws; records are unverified unless the host says otherwise.
+- `searchRowsToRecords` maps search console rows, dropping contact-like queries.
+- OTLP log sink: one request per write, resource `service.name` and `site.key`, attributes `site.*`, error hits at ERROR severity; non-2xx or `rejectedLogRecords > 0` rejects.

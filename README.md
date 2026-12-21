@@ -41,6 +41,7 @@ Open `/connections` in the Next.js lab to see configured event providers, consen
 - Denied consent defaults, withdrawal hooks, safe fields/routes, bounded dispatch and per-provider diagnostics.
 - Added in 0.1.0-alpha.6, fixture-tested only: server-side GA4 Measurement Protocol purchases, per-call server consent and context, an opt-in consent-time page view, an opaque host user key (`setUser`) and browser `getProviderIds()`. See [integration](packages/features/signals/INTEGRATION.md#commerce-lifecycle-events-and-outcomes).
 - GA4 channel attribution (UTMs, gclid/wbraid, msclkid, fbclid, referrer host), opt-in first/last-touch visit source, and Search Console/Bing Webmaster query clients; see the [attribution guide](docs/growth/articles/ads-utm-search-attribution.md).
+- Site analytics for content and lead sites: visits, engagement, CTAs and forms, page speed, errors, AI and search crawler reads and search queries, to a collector and SigNoz you host ([guide](docs/SITE-ANALYTICS.md), unreleased).
 - Signed Razorpay reference webhook, trusted order checks and durable replay-tested outbox.
 
 Marketing providers receive page/business events; technical requests go to configured observability. Purchases must come from verified host state. Runtime tracking is best effort; the host owns consent, durable retry and business correctness. Third-party scripts require their own privacy/masking settings. No credentials belong browser configuration.
